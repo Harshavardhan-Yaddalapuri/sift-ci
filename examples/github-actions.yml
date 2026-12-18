@@ -1,0 +1,57 @@
+# Drop-in workflow for a Python repo using pytest.
+#
+# main:  full run, records the coverage map and failure history, saves both to the cache.
+# PRs:   restores the nearest older map, selects tests, runs only those.
+#
+# The cache key includes the commit, and restore-keys falls back to the most
+# recent map, so a PR always gets the newest map available. sift translates line
+# numbers from that map's commit to the PR's base.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # sift needs the merge base and the map's commit
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - run: pip install -e . "sift-ci @ git+https://github.com/Harshavardhan-Yaddalapuri/sift-ci"
+
+      - name: Restore coverage map and history
+        uses: actions/cache/restore@v6
+        with:
+          path: .sift
+          key: sift-${{ github.sha }}
+          restore-keys: sift-
+
+      - name: Full run (main)
+        if: github.event_name == 'push'
+        run: pytest --sift-record=.sift/map.json --sift-results=.sift/results.json
+
+      - name: Select and run (PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          sift explain --base origin/${{ github.base_ref }} | tee -a "$GITHUB_STEP_SUMMARY"
+          sift select --base origin/${{ github.base_ref }} --out .sift/selection.json
+          pytest --sift-select=.sift/selection.json --sift-results=.sift/results.json
+
+      - name: Record failures in history (main)
+        if: always() && github.event_name == 'push'
+        run: sift history --base ${{ github.event.before }} --results .sift/results.json || true
+
+      - name: Save coverage map and history
+        if: always() && github.event_name == 'push'
+        uses: actions/cache/save@v6
+        with:
+          path: .sift
+          key: sift-${{ github.sha }}
