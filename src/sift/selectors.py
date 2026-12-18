@@ -190,18 +190,15 @@ class Union:
 def expand(selection: dict[str, str], ctx: Context) -> dict[str, str]:
     """Expand file-level entries into node ids known to the universe.
 
-    A file with no known node ids (a brand-new test file) is kept as is so
-    pytest still runs it.
+    The file entry itself is always kept. The universe comes from the last
+    recorded run, so it cannot contain tests added by this change; dropping
+    the file entry would silently deselect exactly the new tests that were
+    written for the change. (The replay evaluation caught this.)
     """
     out: dict[str, str] = {}
     for t, r in selection.items():
-        if "::" in t:
-            out.setdefault(t, r)
-            continue
-        ids = ctx.tests_in_file(t)
-        if ids:
-            for i in ids:
+        out.setdefault(t, r)
+        if "::" not in t:
+            for i in ctx.tests_in_file(t):
                 out.setdefault(i, r)
-        else:
-            out.setdefault(t, r)
     return out

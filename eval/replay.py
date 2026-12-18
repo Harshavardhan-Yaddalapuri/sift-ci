@@ -81,7 +81,7 @@ def process(args):
         git("checkout", "-q", "--force", "--detach", parent)
         git("clean", "-qfdx", "-e", ".sift")
         map_path = out / "maps" / f"{parent}.json"
-        if not map_path.exists():
+        if not map_path.exists() or not json.loads(map_path.read_text()).get("tests"):
             data, status = run_pytest(wt, [f"--sift-record={map_path}"], timeout=600)
             if data is None:
                 return {"commit": commit, "skipped": f"map run failed: {status}"}

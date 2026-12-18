@@ -121,9 +121,20 @@ def pytest_collection_modifyitems(session, config, items):
         items[:] = keep
 
 
+def pytest_sessionfinish(session, exitstatus):
+    session.config._sift_exitstatus = int(exitstatus)
+
+
 def pytest_unconfigure(config):
     results = getattr(config, "_sift_results", None)
     rec = getattr(config, "_sift_recorder", None)
+    # Only a run that executed the suite (all passed, or some failed) produces
+    # a usable map. A collection error or usage error would write an empty
+    # map that later reads as "no test covers anything".
+    complete = getattr(config, "_sift_exitstatus", None) in (0, 1)
+    if rec is not None and not complete:
+        rec.cov.stop()
+        rec = None
     if rec is not None and results is not None:
         rec.finish(results.durations, results.outcomes)
     out = config.getoption("sift_results", None)

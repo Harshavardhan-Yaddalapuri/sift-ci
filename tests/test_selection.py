@@ -220,3 +220,17 @@ def test_pytest_plugin_runs_only_selection(repo):
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", 
                         f"--sift-select={sel}", "tests"], cwd=repo, capture_output=True, text=True)
     assert "1 passed, 3 deselected" in r.stdout, r.stdout
+
+
+def test_new_test_in_changed_file_is_not_deselected(repo):
+    """Regression: the map predates the new test, so expansion must keep the file entry."""
+    m = record_map(repo)
+    base = repo.git("rev-parse", "HEAD").strip()
+    p = repo / "tests" / "test_math.py"
+    p.write_text(p.read_text() + "\n\ndef test_add_negative():\n    from pkg.math_ops import add\n    assert add(-1, -1) == -2\n")
+    repo.git("commit", "-qam", "new test")
+    d = decide(repo, base, "HEAD", cmap=m, strategy="coverage")
+    d.save(repo / "sel.json")
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                        f"--sift-select={repo / 'sel.json'}", "tests"], cwd=repo, capture_output=True, text=True)
+    assert "3 passed, 2 deselected" in r.stdout, r.stdout

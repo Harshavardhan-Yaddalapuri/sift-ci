@@ -45,7 +45,7 @@ Non-goals
             ┌───────────────▼──────── PR build ──────────────────────┐
  git diff ─►│ changes ─► Policy.classify ─► full | none | graph |    │
             │                               select                   │
-            │   select: Coverage ∪ History ∪ Ranker ∪ always-run     │
+            │   select: Coverage (∪ History ∪ Ranker) ∪ always-run   │
             │   ─► decision.json (tests + reason for each)           │
             │ pytest --sift-select decision.json                     │
             └────────────────────────────────────────────────────────┘
@@ -73,8 +73,10 @@ Each decision lists the options, what was chosen, and what it costs.
 **Options.** (a) Static import graph. (b) Per-test dynamic coverage.
 (c) Learned model only. (d) Language-level build graph (Bazel or Pants).
 
-**Decision.** Coverage first, the import graph when coverage can't answer,
-and history plus a model on top.
+**Decision.** Coverage first, and the import graph when coverage can't answer.
+History and the ranker are an opt-in strict mode (`--strategy hybrid`).
+On click, coverage alone caught 99.4% of faulty changes at 52% of CI time.
+The strict mode caught 100% at 65% ([results](results.md)).
 
 **Why.** In a typical Python package almost every test imports the package
 `__init__`, which re-exports everything. The import graph therefore selects

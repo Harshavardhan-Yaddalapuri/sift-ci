@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" font-family="Helvetica,Arial,sans-serif" font-size="12">
+<rect width="900" height="420" fill="white"/>
+<line x1="70.0" y1="30" x2="70.0" y2="360" stroke="#eee"/>
+<text x="70.0" y="378" text-anchor="middle" fill="#555">0%</text>
+<line x1="176.0" y1="30" x2="176.0" y2="360" stroke="#eee"/>
+<text x="176.0" y="378" text-anchor="middle" fill="#555">20%</text>
+<line x1="282.0" y1="30" x2="282.0" y2="360" stroke="#eee"/>
+<text x="282.0" y="378" text-anchor="middle" fill="#555">40%</text>
+<line x1="388.0" y1="30" x2="388.0" y2="360" stroke="#eee"/>
+<text x="388.0" y="378" text-anchor="middle" fill="#555">60%</text>
+<line x1="494.0" y1="30" x2="494.0" y2="360" stroke="#eee"/>
+<text x="494.0" y="378" text-anchor="middle" fill="#555">80%</text>
+<line x1="600.0" y1="30" x2="600.0" y2="360" stroke="#eee"/>
+<text x="600.0" y="378" text-anchor="middle" fill="#555">100%</text>
+<line x1="70" y1="360.0" x2="600" y2="360.0" stroke="#eee"/>
+<text x="62" y="364.0" text-anchor="end" fill="#555">30%</text>
+<line x1="70" y1="312.85714285714283" x2="600" y2="312.85714285714283" stroke="#eee"/>
+<text x="62" y="316.85714285714283" text-anchor="end" fill="#555">40%</text>
+<line x1="70" y1="265.71428571428567" x2="600" y2="265.71428571428567" stroke="#eee"/>
+<text x="62" y="269.71428571428567" text-anchor="end" fill="#555">50%</text>
+<line x1="70" y1="218.57142857142856" x2="600" y2="218.57142857142856" stroke="#eee"/>
+<text x="62" y="222.57142857142856" text-anchor="end" fill="#555">60%</text>
+<line x1="70" y1="171.42857142857144" x2="600" y2="171.42857142857144" stroke="#eee"/>
+<text x="62" y="175.42857142857144" text-anchor="end" fill="#555">70%</text>
+<line x1="70" y1="124.28571428571428" x2="600" y2="124.28571428571428" stroke="#eee"/>
+<text x="62" y="128.28571428571428" text-anchor="end" fill="#555">80%</text>
+<line x1="70" y1="77.14285714285708" x2="600" y2="77.14285714285708" stroke="#eee"/>
+<text x="62" y="81.14285714285708" text-anchor="end" fill="#555">90%</text>
+<line x1="70" y1="30.0" x2="600" y2="30.0" stroke="#eee"/>
+<text x="62" y="34.0" text-anchor="end" fill="#555">100%</text>
+<text x="335.0" y="405" text-anchor="middle" fill="#222">Share of full-suite CI time spent (lower is better)</text>
+<text transform="translate(18 195.0) rotate(-90)" text-anchor="middle" fill="#222">Faulty changes caught (higher is better)</text>
+<polyline points="70.0,360.0 70.0,360.0 70.0,360.0 71.1,360.0 74.8,360.0 88.3,360.0 114.2,355.9 160.2,302.1 227.3,261.7 292.0,226.6 334.6,205.1 352.1,205.1 448.6,202.4 592.5,202.4 592.9,202.4 592.9,202.4 592.9,202.4" fill="none" stroke="#7a7aff" stroke-width="2"/>
+<text x="233.3" y="277.7" fill="#5555dd">ranker at varying thresholds</text>
+<rect x="620" y="34" width="270" height="156" fill="white" stroke="#ddd"/>
+<circle cx="600.0" cy="30.0" r="5" fill="#333" fill-opacity="0.85"/>
+<circle cx="630" cy="46" r="5" fill="#333"/>
+<text x="640" y="50" fill="#222">all tests / import graph: 100.0% at 100%</text>
+<circle cx="333.3" cy="32.7" r="5" fill="#e0a800" fill-opacity="0.85"/>
+<circle cx="630" cy="64" r="5" fill="#e0a800"/>
+<text x="640" y="68" fill="#222">coverage (line): 99.4% at 50%</text>
+<circle cx="345.7" cy="32.7" r="5" fill="#118844" fill-opacity="0.85"/>
+<circle cx="630" cy="82" r="5" fill="#118844"/>
+<text x="640" y="86" fill="#222">sift (policy + coverage): 99.4% at 52%</text>
+<circle cx="414.6" cy="30.0" r="5" fill="#0b6bcb" fill-opacity="0.85"/>
+<circle cx="630" cy="100" r="5" fill="#0b6bcb"/>
+<text x="640" y="104" fill="#222">sift (policy + hybrid): 100.0% at 65%</text>
+<circle cx="336.5" cy="116.2" r="5" fill="#aa66cc" fill-opacity="0.85"/>
+<circle cx="630" cy="118" r="5" fill="#aa66cc"/>
+<text x="640" y="122" fill="#222">history only: 81.7% at 50%</text>
+<circle cx="263.8" cy="240.1" r="5" fill="#5555dd" fill-opacity="0.85"/>
+<circle cx="630" cy="136" r="5" fill="#5555dd"/>
+<text x="640" y="140" fill="#222">ranker: 55.4% at 37%</text>
+<circle cx="280.6" cy="51.5" r="5" fill="#8888ff" fill-opacity="0.85"/>
+<circle cx="630" cy="154" r="5" fill="#8888ff"/>
+<text x="640" y="158" fill="#222">ranker + changed test files: 95.4% at 40%</text>
+<circle cx="436.7" cy="213.2" r="5" fill="#cc3333" fill-opacity="0.85"/>
+<circle cx="630" cy="172" r="5" fill="#cc3333"/>
+<text x="640" y="176" fill="#222">random (same size as hybrid): 61.1% at 69%</text>
+</svg>

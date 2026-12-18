@@ -80,7 +80,7 @@ def decide(
     history: History | None = None,
     ranker: Ranker | None = None,
     policy: Policy | None = None,
-    strategy: str = "hybrid",
+    strategy: str = "coverage",
     last_failed: set[str] | None = None,
     change: ch.ChangeSet | None = None,
     graph: ImportGraph | None = None,

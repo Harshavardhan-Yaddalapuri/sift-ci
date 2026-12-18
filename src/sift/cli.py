@@ -58,7 +58,7 @@ def cmd_select(args) -> int:
     d = _decide(args)
     if args.out:
         d.save(args.out)
-    n = "all" if d.mode == "full" else len(d.tests)
+    n = "all" if d.mode == "full" else len([t for t in d.tests if "::" in t])
     est = "" if d.est_seconds is None or d.full_seconds in (None, 0) else \
         f", ~{d.est_seconds:.1f}s of {d.full_seconds:.1f}s"
     print(f"sift: {d.mode} ({d.reason}); {n} tests{est}", file=sys.stderr)
@@ -111,7 +111,7 @@ def main(argv=None) -> int:
         p.add_argument("--history", default=".sift/history.db")
         p.add_argument("--model", default=".sift/model.json")
         p.add_argument("--policy", help="TOML file; defaults to [tool.sift] in pyproject.toml")
-        p.add_argument("--strategy", default="hybrid", choices=["hybrid", "coverage", "graph", "ranker"])
+        p.add_argument("--strategy", default="coverage", choices=["hybrid", "coverage", "graph", "ranker"])
         p.add_argument("--run-number", default=os.environ.get("GITHUB_RUN_NUMBER"),
                        help="CI run number, for the periodic full run (defaults to $GITHUB_RUN_NUMBER)")
         p.set_defaults(fn=fn)

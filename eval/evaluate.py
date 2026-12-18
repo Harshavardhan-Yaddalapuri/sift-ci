@@ -167,7 +167,14 @@ def main(argv=None):
                 counts["undetectable"] += 1
                 history.record(rec["commit"], change.paths, set())
                 continue
+            if rec["mutant"]["path"] not in change.paths:
+                # The fault reverted the PR's own edit, so the file no longer differs
+                # from the base: there is no change to select for.
+                counts["reverts_change"] = counts.get("reverts_change", 0) + 1
+                continue
             counts["detectable"] += 1
+            if not failed & set(cmap.tests):
+                counts["caught_only_by_new_tests"] = counts.get("caught_only_by_new_tests", 0) + 1
             src_of = lambda path, b=rec["parent"]: ch.show(a.repo, b, path)  # noqa: E731
             ctx = Context(change=change, graph=graph, cmap=cmap, history=history, source_of=src_of)
 
@@ -194,6 +201,10 @@ def main(argv=None):
                 results.setdefault("coverage (file)", []).append(score(sel, failed, durations))
                 run("history only", HistorySelector())
                 ranker_sel = run("ranker", RankerSelector(ranker))
+                changed_tests = type("CT", (), {"name": "changed-tests",
+                                                "select": lambda self, c: policy.always_run(c.change, set())})()
+                run("ranker + changed test files", Union(RankerSelector(ranker), changed_tests))
+                run("coverage + ranker", Union(CoverageSelector(), RankerSelector(ranker)))
                 hybrid = Union(CoverageSelector(), HistorySelector(), RankerSelector(ranker), name="hybrid")
                 hyb = run("hybrid (coverage+history+ranker)", hybrid)
                 frac = len(hyb) / max(len(universe), 1)
@@ -213,6 +224,12 @@ def main(argv=None):
                         picked.setdefault(t, r)
                     sel = selected_ids(expand(picked, ctx), universe)
                 results.setdefault("sift (policy + hybrid)", []).append(score(sel, failed, durations))
+                if mode == "select":
+                    picked = CoverageSelector().select(ctx)
+                    for t, r in policy.always_run(change, set()).items():
+                        picked.setdefault(t, r)
+                    sel = selected_ids(expand(picked, ctx), universe)
+                results.setdefault("sift (policy + coverage)", []).append(score(sel, failed, durations))
 
                 # Ranker tradeoff curve: scores for every test, reused for all thresholds.
                 tests, X = featurize(ctx)
